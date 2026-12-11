@@ -26,6 +26,11 @@ ações sem persistência. Não usa Supabase, Redis, OAuth nem uploads reais.
 A tela de aprovação permanece pendente para permitir a edição do seu layout.
 Atualizar a página restaura os exemplos; a preferência de aparência permanece.
 
+O cadastro em `/register` inicia um questionário adaptativo para adultos, com
+cinco a sete etapas e uma jornada de até três hábitos. As escolhas ficam
+apenas em memória; atualizar a página reinicia o fluxo. Veja os percursos e
+as limitações em [`docs/onboarding-preview.md`](docs/onboarding-preview.md).
+
 Para validar ou executar um build de demonstração:
 
 ```bash
@@ -50,6 +55,7 @@ desligado. As telas anteriores continuam responsáveis pela integração real.
 
 ```bash
 npm run test:appearance
+npm run test:onboarding
 npx tsc --noEmit --incremental false
 npm run lint
 ```

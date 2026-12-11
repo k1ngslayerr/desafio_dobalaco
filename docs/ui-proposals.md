@@ -30,6 +30,10 @@ A lateral mostra apenas **Seu progresso** e **Ranking da semana**, sem cartões
 promocionais. Abaixo de 1360 px, o botão **Progresso e ranking** abre esse apoio
 em um diálogo acessível. Outras telas e as vistas anteriores mantêm sua navegação.
 
+O cadastro adaptativo para adultos e a jornada de hábitos estão descritos em
+[onboarding-preview.md](onboarding-preview.md). O percurso é simulado, com
+respostas em memória e seleção de desafios por regras, sem IA ou integração real.
+
 ## Contrato de design
 
 Público: participantes de um grupo de desafios de hábitos. Tarefa central:
