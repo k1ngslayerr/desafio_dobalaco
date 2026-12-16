@@ -1,5 +1,3 @@
-import { isUiPreview } from "@/lib/ui-preview";
-import { getPreviewChallenge } from "@/lib/preview/data";
 import { notFound, redirect } from "next/navigation";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 import { FeedRealtime } from "@/components/FeedRealtime";
@@ -16,7 +14,8 @@ interface Props {
   params: Promise<{ id: string }>;
 }
 
-async function loadChallengeData(id: string) {
+export default async function ChallengeFeedPage({ params }: Props) {
+  const { id } = await params;
   const supabase = await createClient();
 
   const { data: { user } } = await supabase.auth.getUser();
@@ -66,15 +65,6 @@ async function loadChallengeData(id: string) {
       )?.type as "positive" | "negative" | null ?? null,
     currentUserId: user.id,
   }));
-
-  return { user, challenge, initialSubmissions };
-}
-
-export default async function ChallengeFeedPage({ params }: Props) {
-  const { id } = await params;
-  const data = isUiPreview ? getPreviewChallenge(id) : await loadChallengeData(id);
-  if (!data) notFound();
-  const { user, challenge, initialSubmissions } = data;
 
   return (
     <div className="space-y-6">

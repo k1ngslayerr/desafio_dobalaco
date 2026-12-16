@@ -3,8 +3,6 @@
 export const dynamic = "force-dynamic";
 
 import { useState } from "react";
-import { PreviewRegister } from "@/components/onboarding/PreviewRegister";
-import { isUiPreview } from "@/lib/ui-preview";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
@@ -19,10 +17,6 @@ import { Loader2, UserPlus } from "lucide-react";
 import { GoogleButton } from "@/components/GoogleButton";
 
 export default function RegisterPage() {
-  return isUiPreview ? <PreviewRegister /> : <LiveRegisterPage />;
-}
-
-function LiveRegisterPage() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
 
